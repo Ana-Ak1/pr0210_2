@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парсер товаров</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Парсер товаров</h1>
+            <p class="subtitle">Сбор данных с интернет-магазинов</p>
+        </header>
+
+        <div class="warning">
+            <strong>Внимание:</strong> Используйте приложение ответственно. Соблюдайте правила сайтов (robots.txt) и законодательство.
+        </div>
+
+        <main>
+            <div class="search-section">
+                <div class="input-group">
+                    <label for="productName">Название товара:</label>
+                    <input type="text" id="productName" placeholder="Например: iPhone 13">
+                </div>
+
+                <div class="input-group">
+                    <label for="website">Сайт:</label>
+                    <select id="website">
+                        <option value="wildberries.ru">Wildberries</option>
+                        <option value="ozon.ru">Ozon</option>
+                    </select>
+                </div>
+
+                <button id="parseBtn" class="btn-primary">Найти товары</button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Идет поиск товаров...</p>
+            </div>
+
+            <div id="results" class="results hidden">
+                <h2>Результаты парсинга</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="productsCount">0</div>
+                        <div class="stat-label">Найдено товаров</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="minPrice">0 ₽</div>
+                        <div class="stat-label">Минимальная цена</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="maxPrice">0 ₽</div>
+                        <div class="stat-label">Максимальная цена</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgPrice">0 ₽</div>
+                        <div class="stat-label">Средняя цена</div>
+                    </div>
+                </div>
+
+                <div class="time-info">
+                    <div>Начало: <span id="startTime">-</span></div>
+                    <div>Окончание: <span id="endTime">-</span></div>
+                    <div>Длительность: <span id="duration">-</span></div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+
+                <div class="download-section">
+                    <button id="downloadBtn" class="btn-success">📥 Скачать Excel файл</button>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden">
+                <h3>Ошибка</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
